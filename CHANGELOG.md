@@ -7,6 +7,9 @@ dan proyek ini mematuhi [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+### Diubah
+- **Standarisasi Dokumentasi (`README.md`)**: Menyelaraskan struktur `README.md` menjadi empat bagian baku yaitu `Fitur Utama`, `Prasyarat Sistem`, `Langkah Instalasi`, dan `Perintah Operasional Utama`.
+
 ### Ditambahkan
 - **Responsivitas Perangkat Seluler & Tablet**:
   - Transformasi modal menjadi **Bottom Sheet Modern** pada smartphone (`<= 640px`) yang menempel di bagian bawah layar (`bottom: 0`, `max-height: 85vh`) dilengkapi animasi geser vertikal naik yang halus (*slide-up transition*).
