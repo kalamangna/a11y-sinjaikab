@@ -7,6 +7,9 @@ dan proyek ini mematuhi [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+### Diperbaiki
+- **Warna Bayangan, Outline Fokus, dan Latar Aktif Widget (`src/ui-styles.css`, `dist/widget.min.js`)**: Mengganti nilai biru hard-code `#0056b3` dan `#eff6ff` pada `.a11y-trigger-btn`, `.a11y-trigger-btn:hover`, `.a11y-card-btn:focus-visible`, dan `.a11y-card-btn.active` agar mengikuti variabel `var(--a11y-primary, #0056b3)` melalui `color-mix()` dengan fallback netral.
+
 ### Diubah
 - **Standarisasi Dokumentasi (`README.md`)**: Menyelaraskan struktur `README.md` menjadi empat bagian baku yaitu `Fitur Utama`, `Prasyarat Sistem`, `Langkah Instalasi`, dan `Perintah Operasional Utama`.
 

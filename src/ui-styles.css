@@ -30,7 +30,8 @@
   color: #ffffff;
   border: none;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 86, 179, 0.35), 0 2px 6px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--a11y-primary, #0056b3) 35%, transparent), 0 2px 6px rgba(0, 0, 0, 0.15);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -44,7 +45,8 @@
 
 .a11y-trigger-btn:hover {
   transform: scale(1.08);
-  box-shadow: 0 6px 20px rgba(0, 86, 179, 0.45);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--a11y-primary, #0056b3) 45%, transparent);
 }
 
 .a11y-trigger-btn:focus-visible {
@@ -264,14 +266,16 @@
 }
 
 .a11y-card-btn:focus-visible {
-  outline: 2.5px solid #0056b3;
+  outline: 2.5px solid var(--a11y-primary, #0056b3);
   outline-offset: 2px;
 }
 
 .a11y-card-btn.active {
-  background: #eff6ff;
+  background: #f8fafc;
+  background: color-mix(in srgb, var(--a11y-primary, #0056b3) 8%, #ffffff);
   border-color: var(--a11y-primary, #0056b3);
-  box-shadow: 0 2px 8px rgba(0, 86, 179, 0.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--a11y-primary, #0056b3) 15%, transparent);
 }
 
 .a11y-card-icon {
