@@ -19,6 +19,7 @@
 
 *, *::before, *::after {
   box-sizing: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Floating Trigger Button */
@@ -103,6 +104,8 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  touch-action: none;
+  overscroll-behavior: none;
   transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
@@ -276,6 +279,7 @@
 .a11y-body {
   padding: 16px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;

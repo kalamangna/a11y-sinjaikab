@@ -4,10 +4,15 @@ import { AccessibilityWidgetElement } from './widget-component.js';
 
 (function () {
   if (typeof window === 'undefined') return;
+  // Tangkap tag script di top-level karena document.currentScript bernilai null di dalam DOMContentLoaded
+  const entryScript = document.currentScript;
 
   function initWidget() {
     // Check if script tag has custom configs
-    const currentScript = document.currentScript || document.querySelector('script[src*="widget"]');
+    const currentScript =
+      entryScript ||
+      document.querySelector('script[src*="a11y-sinjaikab"]') ||
+      document.querySelector('script[src*="widget"]');
     const options = {
       position: currentScript?.getAttribute('data-position') || 'bottom-left',
       primaryColor: currentScript?.getAttribute('data-color') || '#0056b3',
