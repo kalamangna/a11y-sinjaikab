@@ -3,6 +3,37 @@ import { ICONS } from './icons.js';
 import { translations, detectLanguage } from './i18n.js';
 import { TelemetryManager } from './telemetry.js';
 
+const ALLOWED_POSITIONS = new Set(['bottom-left', 'bottom-right', 'top-left', 'top-right']);
+const DEFAULT_COLOR = '#0056b3';
+const DEFAULT_LOGO = 'https://sinjaikab.go.id/sinjai.webp';
+
+function sanitizePosition(raw) {
+  const value = String(raw || '').trim();
+  return ALLOWED_POSITIONS.has(value) ? value : 'bottom-left';
+}
+
+function sanitizeColor(raw) {
+  const value = String(raw || '').trim();
+  if (/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(value)) return value;
+  if (/^rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(\s*,\s*(0|1|0?\.\d+))?\s*\)$/i.test(value)) return value;
+  return DEFAULT_COLOR;
+}
+
+function sanitizeLogoUrl(raw) {
+  const value = String(raw || '').trim();
+  if (!value) return DEFAULT_LOGO;
+  if (value.startsWith('/') && !value.startsWith('//')) return value.replace(/"/g, '&quot;');
+  try {
+    const parsed = new URL(value);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.href.replace(/"/g, '&quot;');
+    }
+  } catch {
+    // Abaikan URL tidak valid dan pakai logo bawaan
+  }
+  return DEFAULT_LOGO;
+}
+
 export class AccessibilityWidgetElement extends HTMLElement {
   constructor() {
     super();
@@ -21,10 +52,10 @@ export class AccessibilityWidgetElement extends HTMLElement {
     this.stateManager = stateManager;
     this.domEffects = domEffects;
     this.telemetry = new TelemetryManager(options);
-    this.position = options.position || this.getAttribute('data-position') || 'bottom-left';
-    this.primaryColor = options.primaryColor || this.getAttribute('data-color') || '#0056b3';
+    this.position = sanitizePosition(options.position || this.getAttribute('data-position'));
+    this.primaryColor = sanitizeColor(options.primaryColor || this.getAttribute('data-color'));
     this.currentLang = detectLanguage(options.lang || this.getAttribute('data-lang'));
-    this.logoUrl = options.logo || this.getAttribute('data-logo') || 'https://sinjaikab.go.id/sinjai.webp';
+    this.logoUrl = sanitizeLogoUrl(options.logo || this.getAttribute('data-logo'));
 
     this.render();
     this.bindEvents();
@@ -63,7 +94,7 @@ export class AccessibilityWidgetElement extends HTMLElement {
         aria-expanded="false"
       >
         ${ICONS.logo}
-        <span class="a11y-badge" id="badge" style="display: none;">0</span>
+        <span class="a11y-badge" id="badge" aria-hidden="true" style="display: none;">0</span>
       </button>
 
       <!-- Backdrop Overlay -->
@@ -86,7 +117,7 @@ export class AccessibilityWidgetElement extends HTMLElement {
             <h2 class="a11y-title" id="title-text">${this.t.widgetTitle}</h2>
           </div>
           <div class="a11y-header-actions">
-            <button type="button" class="a11y-lang-btn" id="lang-btn" aria-label="Toggle language">
+            <button type="button" class="a11y-lang-btn" id="lang-btn" aria-label="${this.t.toggleLang}">
               ${this.currentLang.toUpperCase()}
             </button>
             <button type="button" class="a11y-close-btn" id="close-btn" aria-label="${this.t.close}">
@@ -94,6 +125,8 @@ export class AccessibilityWidgetElement extends HTMLElement {
             </button>
           </div>
         </header>
+
+        <span class="a11y-sr-only" role="status" aria-live="polite" id="live-status"></span>
 
         <div class="a11y-body" id="body-grid">
           <!-- Text Size -->
@@ -111,7 +144,7 @@ export class AccessibilityWidgetElement extends HTMLElement {
           </button>
 
           <!-- Dyslexia Font -->
-          <button type="button" class="a11y-card-btn" id="btn-dyslexia">
+          <button type="button" class="a11y-card-btn" id="btn-dyslexia" aria-pressed="false">
             <div class="a11y-card-icon">${ICONS.dyslexia}</div>
             <div class="a11y-card-title">${this.t.features.dyslexiaFont.title}</div>
             <span class="a11y-card-status" id="status-dyslexia">${this.t.features.dyslexiaFont.inactive}</span>
@@ -125,7 +158,7 @@ export class AccessibilityWidgetElement extends HTMLElement {
           </button>
 
           <!-- Highlight Links -->
-          <button type="button" class="a11y-card-btn" id="btn-links">
+          <button type="button" class="a11y-card-btn" id="btn-links" aria-pressed="false">
             <div class="a11y-card-icon">${ICONS.links}</div>
             <div class="a11y-card-title">${this.t.features.highlightLinks.title}</div>
             <span class="a11y-card-status" id="status-links">${this.t.features.highlightLinks.inactive}</span>
@@ -139,7 +172,7 @@ export class AccessibilityWidgetElement extends HTMLElement {
           </button>
 
           <!-- Pause Animations -->
-          <button type="button" class="a11y-card-btn" id="btn-pause">
+          <button type="button" class="a11y-card-btn" id="btn-pause" aria-pressed="false">
             <div class="a11y-card-icon">${ICONS.pause}</div>
             <div class="a11y-card-title">${this.t.features.pauseAnimations.title}</div>
             <span class="a11y-card-status" id="status-pause">${this.t.features.pauseAnimations.inactive}</span>
@@ -162,7 +195,7 @@ export class AccessibilityWidgetElement extends HTMLElement {
           >
             <img 
               src="${this.logoUrl}" 
-              alt="Logo Sinjai" 
+              alt="" 
               class="a11y-credit-logo" 
               width="16" 
               height="16" 
@@ -189,19 +222,23 @@ export class AccessibilityWidgetElement extends HTMLElement {
     closeBtn.addEventListener('click', () => this.closeModal());
     backdrop.addEventListener('click', () => this.closeModal());
 
-    // Language Toggle
+    // Language Toggle: render ulang tanpa mengirim telemetri modal_open ganda
     langBtn.addEventListener('click', () => {
       this.currentLang = this.currentLang === 'id' ? 'en' : 'id';
       this.render();
       this.bindEvents();
       this.updateUI(this.stateManager.state);
-      this.openModal();
+      this.openModal(false, 'lang-btn');
     });
 
     // Reset All
     resetBtn.addEventListener('click', () => {
+      const hadActive = this.stateManager.getActiveCount() > 0;
       this.stateManager.reset();
-      this.telemetry?.trackReset();
+      this.announce(hadActive ? this.t.resetDone : this.t.resetAlreadyNormal);
+      if (hadActive) {
+        this.telemetry?.trackReset();
+      }
     });
 
     // Feature Toggles
@@ -209,6 +246,7 @@ export class AccessibilityWidgetElement extends HTMLElement {
     shadow.getElementById('btn-text-size').addEventListener('click', () => {
       const next = (this.stateManager.get('textSize') + 1) % 4;
       this.stateManager.set('textSize', next);
+      this.announce(`${this.t.features.textSize.title}: ${this.t.features.textSize.levels[next]}`);
       this.telemetry?.trackFeature('textSize', next);
     });
 
@@ -219,6 +257,7 @@ export class AccessibilityWidgetElement extends HTMLElement {
       const nextIdx = (contrastModes.indexOf(current) + 1) % contrastModes.length;
       const nextMode = contrastModes[nextIdx];
       this.stateManager.set('contrast', nextMode);
+      this.announce(`${this.t.features.contrast.title}: ${this.t.features.contrast.modes[nextMode]}`);
       this.telemetry?.trackFeature('contrast', nextMode);
     });
 
@@ -226,6 +265,7 @@ export class AccessibilityWidgetElement extends HTMLElement {
     shadow.getElementById('btn-dyslexia').addEventListener('click', () => {
       const next = !this.stateManager.get('dyslexiaFont');
       this.stateManager.set('dyslexiaFont', next);
+      this.announce(`${this.t.features.dyslexiaFont.title}: ${next ? this.t.features.dyslexiaFont.active : this.t.features.dyslexiaFont.inactive}`);
       this.telemetry?.trackFeature('dyslexiaFont', next);
     });
 
@@ -233,6 +273,7 @@ export class AccessibilityWidgetElement extends HTMLElement {
     shadow.getElementById('btn-spacing').addEventListener('click', () => {
       const next = (this.stateManager.get('textSpacing') + 1) % 3;
       this.stateManager.set('textSpacing', next);
+      this.announce(`${this.t.features.textSpacing.title}: ${this.t.features.textSpacing.levels[next]}`);
       this.telemetry?.trackFeature('textSpacing', next);
     });
 
@@ -240,6 +281,7 @@ export class AccessibilityWidgetElement extends HTMLElement {
     shadow.getElementById('btn-links').addEventListener('click', () => {
       const next = !this.stateManager.get('highlightLinks');
       this.stateManager.set('highlightLinks', next);
+      this.announce(`${this.t.features.highlightLinks.title}: ${next ? this.t.features.highlightLinks.active : this.t.features.highlightLinks.inactive}`);
       this.telemetry?.trackFeature('highlightLinks', next);
     });
 
@@ -250,6 +292,10 @@ export class AccessibilityWidgetElement extends HTMLElement {
       const nextIdx = (cursorModes.indexOf(current) + 1) % cursorModes.length;
       const nextMode = cursorModes[nextIdx];
       this.stateManager.set('cursor', nextMode);
+      const cursorAnnouncement = nextMode === 'readingGuide'
+        ? `${this.t.features.cursor.title}: ${this.t.features.cursor.modes[nextMode]}. ${this.t.readingGuideHint}`
+        : `${this.t.features.cursor.title}: ${this.t.features.cursor.modes[nextMode]}`;
+      this.announce(cursorAnnouncement);
       this.telemetry?.trackFeature('cursor', nextMode);
     });
 
@@ -257,6 +303,7 @@ export class AccessibilityWidgetElement extends HTMLElement {
     shadow.getElementById('btn-pause').addEventListener('click', () => {
       const next = !this.stateManager.get('pauseAnimations');
       this.stateManager.set('pauseAnimations', next);
+      this.announce(`${this.t.features.pauseAnimations.title}: ${next ? this.t.features.pauseAnimations.active : this.t.features.pauseAnimations.inactive}`);
       this.telemetry?.trackFeature('pauseAnimations', next);
     });
 
@@ -294,6 +341,19 @@ export class AccessibilityWidgetElement extends HTMLElement {
     }
   }
 
+  announce(message) {
+    const live = this.shadowRoot?.getElementById('live-status');
+    if (!live) return;
+    if (this._announceTimer) {
+      clearTimeout(this._announceTimer);
+    }
+    live.textContent = '';
+    this._announceTimer = setTimeout(() => {
+      live.textContent = message;
+      this._announceTimer = null;
+    }, 10);
+  }
+
   toggleModal() {
     if (this.isOpen) {
       this.closeModal();
@@ -302,9 +362,11 @@ export class AccessibilityWidgetElement extends HTMLElement {
     }
   }
 
-  openModal() {
+  openModal(trackEvent = true, focusTargetId = 'btn-text-size') {
     this.isOpen = true;
-    this.telemetry?.trackModalOpen();
+    if (trackEvent) {
+      this.telemetry?.trackModalOpen();
+    }
     const shadow = this.shadowRoot;
     const modal = shadow.getElementById('modal');
     modal.classList.add('open');
@@ -312,10 +374,10 @@ export class AccessibilityWidgetElement extends HTMLElement {
     modal.setAttribute('aria-hidden', 'false');
     shadow.getElementById('backdrop').classList.add('open');
     shadow.getElementById('trigger-btn').setAttribute('aria-expanded', 'true');
-    // Focus first actionable element inside modal
+    // Kembalikan fokus ke tombol bahasa saat ganti bahasa, atau ke kartu pertama saat dibuka
     setTimeout(() => {
-      const firstBtn = shadow.getElementById('btn-text-size');
-      firstBtn?.focus();
+      const target = shadow.getElementById(focusTargetId);
+      target?.focus();
     }, 50);
   }
 
@@ -335,12 +397,21 @@ export class AccessibilityWidgetElement extends HTMLElement {
     const shadow = this.shadowRoot;
     const t = this.t;
 
-    // 1. Badge count
+    // 1. Badge count + label pemicu dinamis agar pembaca layar memahami jumlah fitur aktif
     const activeCount = this.stateManager.getActiveCount();
     const badge = shadow.getElementById('badge');
+    const triggerBtn = shadow.getElementById('trigger-btn');
     if (badge) {
       badge.textContent = activeCount;
       badge.style.display = activeCount > 0 ? 'flex' : 'none';
+    }
+    if (triggerBtn) {
+      triggerBtn.setAttribute(
+        'aria-label',
+        activeCount > 0
+          ? `${t.widgetTitle}, ${t.activeCount.replace('{count}', String(activeCount))}`
+          : t.widgetTitle
+      );
     }
 
     // 2. Text size
@@ -366,6 +437,7 @@ export class AccessibilityWidgetElement extends HTMLElement {
     const statusDyslexia = shadow.getElementById('status-dyslexia');
     if (btnDyslexia && statusDyslexia) {
       btnDyslexia.classList.toggle('active', state.dyslexiaFont);
+      btnDyslexia.setAttribute('aria-pressed', String(Boolean(state.dyslexiaFont)));
       statusDyslexia.textContent = state.dyslexiaFont ? t.features.dyslexiaFont.active : t.features.dyslexiaFont.inactive;
     }
 
@@ -383,6 +455,7 @@ export class AccessibilityWidgetElement extends HTMLElement {
     const statusLinks = shadow.getElementById('status-links');
     if (btnLinks && statusLinks) {
       btnLinks.classList.toggle('active', state.highlightLinks);
+      btnLinks.setAttribute('aria-pressed', String(Boolean(state.highlightLinks)));
       statusLinks.textContent = state.highlightLinks ? t.features.highlightLinks.active : t.features.highlightLinks.inactive;
     }
 
@@ -400,6 +473,7 @@ export class AccessibilityWidgetElement extends HTMLElement {
     const statusPause = shadow.getElementById('status-pause');
     if (btnPause && statusPause) {
       btnPause.classList.toggle('active', state.pauseAnimations);
+      btnPause.setAttribute('aria-pressed', String(Boolean(state.pauseAnimations)));
       statusPause.textContent = state.pauseAnimations ? t.features.pauseAnimations.active : t.features.pauseAnimations.inactive;
     }
   }

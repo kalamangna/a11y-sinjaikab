@@ -3,30 +3,33 @@ export const translations = {
     widgetTitle: 'Aksesibilitas Web',
     reset: 'Reset Pengaturan',
     close: 'Tutup',
+    toggleLang: 'Ganti bahasa ke Inggris',
+    resetDone: 'Semua pengaturan kembali ke normal',
+    resetAlreadyNormal: 'Pengaturan sudah normal',
     activeCount: '{count} aktif',
-    readingGuideHint: 'Gerakkan kursor untuk memandu bacaan',
+    readingGuideHint: 'Gerakkan kursor atau jari untuk memandu bacaan',
     sinjaikabWeb: 'sinjaikab.go.id',
-    sinjaikabWebTitle: 'Portal Resmi Sinjai',
+    sinjaikabWebTitle: 'Buka sinjaikab.go.id (tab baru)',
     features: {
       textSize: {
         title: 'Ukuran Teks',
-        desc: 'Perbesar atau sesuaikan ukuran teks',
+        desc: 'Perbesar teks hingga +45%',
         levels: ['Normal', '+15%', '+30%', '+45%']
       },
       contrast: {
         title: 'Mode Kontras',
-        desc: 'Pilihan tampilan kontras tinggi',
+        desc: 'Gelap, terang, balik warna, atau monokrom',
         modes: {
           normal: 'Normal',
-          dark: 'Kontras Gelap',
-          light: 'Kontras Terang',
-          invert: 'Balikkan Warna',
+          dark: 'Gelap',
+          light: 'Terang',
+          invert: 'Balik Warna',
           monochrome: 'Monokrom'
         }
       },
       dyslexiaFont: {
         title: 'Font Disleksia',
-        desc: 'Ganti ke font ramah disleksia',
+        desc: 'Ganti ke font OpenDyslexic',
         active: 'Aktif',
         inactive: 'Nonaktif'
       },
@@ -37,7 +40,7 @@ export const translations = {
       },
       highlightLinks: {
         title: 'Sorot Tautan',
-        desc: 'Garis bawah tebal & sorotan link',
+        desc: 'Beri sorotan pada semua tautan',
         active: 'Aktif',
         inactive: 'Nonaktif'
       },
@@ -52,7 +55,7 @@ export const translations = {
       },
       pauseAnimations: {
         title: 'Hentikan Animasi',
-        desc: 'Hentikan kedipan dan gerakan CSS',
+        desc: 'Hentikan gerakan dan kedipan',
         active: 'Aktif',
         inactive: 'Nonaktif'
       }
@@ -62,30 +65,33 @@ export const translations = {
     widgetTitle: 'Web Accessibility',
     reset: 'Reset Settings',
     close: 'Close',
+    toggleLang: 'Switch language to Indonesian',
+    resetDone: 'All settings restored to normal',
+    resetAlreadyNormal: 'Settings are already normal',
     activeCount: '{count} active',
-    readingGuideHint: 'Move cursor to guide reading',
+    readingGuideHint: 'Move cursor or finger to guide reading',
     sinjaikabWeb: 'sinjaikab.go.id',
-    sinjaikabWebTitle: 'Official Sinjai Portal',
+    sinjaikabWebTitle: 'Open sinjaikab.go.id (new tab)',
     features: {
       textSize: {
         title: 'Text Size',
-        desc: 'Enlarge or adjust text scale',
+        desc: 'Enlarge text up to +45%',
         levels: ['Normal', '+15%', '+30%', '+45%']
       },
       contrast: {
         title: 'Contrast Mode',
-        desc: 'High contrast display options',
+        desc: 'Dark, light, invert, or monochrome',
         modes: {
           normal: 'Normal',
-          dark: 'Dark Contrast',
-          light: 'Light Contrast',
-          invert: 'Invert Colors',
+          dark: 'Dark',
+          light: 'Light',
+          invert: 'Invert',
           monochrome: 'Monochrome'
         }
       },
       dyslexiaFont: {
         title: 'Dyslexia Font',
-        desc: 'Switch to dyslexia-friendly font',
+        desc: 'Switch to OpenDyslexic font',
         active: 'Active',
         inactive: 'Inactive'
       },
@@ -96,7 +102,7 @@ export const translations = {
       },
       highlightLinks: {
         title: 'Highlight Links',
-        desc: 'Underline and highlight all links',
+        desc: 'Highlight and underline links',
         active: 'Active',
         inactive: 'Inactive'
       },
@@ -111,7 +117,7 @@ export const translations = {
       },
       pauseAnimations: {
         title: 'Pause Animations',
-        desc: 'Stop blinking and CSS transitions',
+        desc: 'Stop page motion and blinking',
         active: 'Active',
         inactive: 'Inactive'
       }

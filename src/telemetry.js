@@ -4,7 +4,6 @@ export class TelemetryManager {
   constructor(options = {}) {
     this.enabled = options.telemetry !== false && options.telemetry !== 'false';
     this.endpoint = options.telemetryEndpoint || 'https://sinjaikab.go.id/api/a11y/telemetry';
-    this._debounceTimer = null;
   }
 
   send(data) {

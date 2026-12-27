@@ -53,6 +53,7 @@ a11y-widget {
   left: 0 !important;
   width: 100vw !important;
   height: 100vh !important;
+  height: 100dvh !important;
   pointer-events: none !important;
   z-index: 999999 !important;
   display: block !important;
@@ -158,12 +159,20 @@ html.a11y-cursor-big,
 html.a11y-cursor-big * {
   cursor: url("data:image/svg+xml,${BIG_CURSOR_SVG}") 4 4, auto !important;
 }
+
+@media print {
+  a11y-widget,
+  #${READING_GUIDE_ID} {
+    display: none !important;
+  }
+}
 `;
 
 export class DomEffectsManager {
   constructor() {
     this.readingGuideEl = null;
     this.boundMouseMove = this.onMouseMove.bind(this);
+    this.boundTouchMove = this.onTouchMove.bind(this);
     this.injectGlobalStyles();
   }
 
@@ -240,6 +249,7 @@ export class DomEffectsManager {
       guide.id = READING_GUIDE_ID;
       guide.style.cssText = `
         position: fixed;
+        top: 0;
         left: 0;
         right: 0;
         height: 12px;
@@ -248,27 +258,40 @@ export class DomEffectsManager {
         border-bottom: 2px solid #fbc02d;
         pointer-events: none;
         z-index: 999998;
-        transform: translateY(-50%);
-        transition: top 0.05s linear;
+        transform: translate3d(0, 0, 0) translateY(-50%);
+        will-change: transform;
         display: block;
       `;
       document.body.appendChild(guide);
       this.readingGuideEl = guide;
       window.addEventListener('mousemove', this.boundMouseMove, { passive: true });
+      window.addEventListener('touchmove', this.boundTouchMove, { passive: true });
     }
   }
 
   destroyReadingGuide() {
     if (this.readingGuideEl) {
       window.removeEventListener('mousemove', this.boundMouseMove);
+      window.removeEventListener('touchmove', this.boundTouchMove);
       this.readingGuideEl.remove();
       this.readingGuideEl = null;
     }
   }
 
+  updateReadingGuide(clientY) {
+    if (this.readingGuideEl && typeof clientY === 'number') {
+      this.readingGuideEl.style.transform = `translate3d(0, ${clientY}px, 0) translateY(-50%)`;
+    }
+  }
+
   onMouseMove(e) {
-    if (this.readingGuideEl) {
-      this.readingGuideEl.style.top = `${e.clientY}px`;
+    this.updateReadingGuide(e.clientY);
+  }
+
+  onTouchMove(e) {
+    const touch = e.touches && e.touches[0];
+    if (touch) {
+      this.updateReadingGuide(touch.clientY);
     }
   }
 }

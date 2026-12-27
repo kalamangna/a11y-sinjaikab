@@ -35,7 +35,7 @@
       padding: 40px 20px;
       border-radius: 16px;
       margin-bottom: 30px;
-      box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.3);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.16);
     }
 
     header h1 {
@@ -143,32 +143,32 @@
 
   <div class="container">
     <header>
-      <span class="badge">A11y Widget Showcase</span>
-      <h1>Demo Widget Aksesibilitas Web Mandiri</h1>
-      <p>Solusi ramah disabilitas web-component tanpa dependensi luar, seperti UserWay.</p>
+      <span class="badge">Demo Widget</span>
+      <h1>Demo Widget Aksesibilitas</h1>
+      <p>Komponen web aksesibilitas tanpa dependensi luar.</p>
     </header>
 
     <main>
       <section class="card">
-        <h2>Uji Coba Fitur Aksesibilitas</h2>
+        <h2>Uji Coba Fitur</h2>
         <p>
-          Klik tombol mengambang <strong>ikon aksesibilitas di pojok kanan bawah</strong> untuk membuka panel pengaturan.
-          Cobalah berbagai fitur berikut dan amati perubahannya secara instan:
+          Klik tombol <strong>ikon aksesibilitas di pojok kiri bawah</strong> untuk membuka panel pengaturan.
+          Uji tujuh fitur berikut:
         </p>
         <ul>
-          <li><strong>Ukuran Teks:</strong> Memperbesar teks hingga +45%.</li>
-          <li><strong>Mode Kontras:</strong> Uji mode Gelap, Terang, Invert, atau Monokrom.</li>
-          <li><strong>Font Disleksia:</strong> Mengganti tipografi ke OpenDyslexic agar lebih mudah dieja.</li>
-          <li><strong>Jarak Teks:</strong> Mengatur <i>letter-spacing</i> dan tinggi baris untuk kemudahan membaca.</li>
-          <li><strong>Sorot Tautan:</strong> Menandai semua elemen tautan secara kontras.</li>
-          <li><strong>Kursor & Garis Baca:</strong> Perbesar kursor mouse atau gunakan garis panduan horizontal membaca.</li>
-          <li><strong>Hentikan Animasi:</strong> Mematikan semua pergerakan animasi CSS pada halaman.</li>
+          <li><strong>Ukuran Teks:</strong> Perbesar teks sampai +45%.</li>
+          <li><strong>Mode Kontras:</strong> Gelap, Terang, Balik Warna, atau Monokrom.</li>
+          <li><strong>Font Disleksia:</strong> Ganti font ke OpenDyslexic.</li>
+          <li><strong>Jarak Teks:</strong> Atur jarak huruf dan tinggi baris.</li>
+          <li><strong>Sorot Tautan:</strong> Tandai tautan dengan sorotan kuning.</li>
+          <li><strong>Kursor &amp; Panduan:</strong> Kursor besar atau garis baca horizontal.</li>
+          <li><strong>Hentikan Animasi:</strong> Hentikan gerakan dan kedipan di halaman.</li>
         </ul>
       </section>
 
       <section class="card">
-        <h2>Uji Coba Tautan & Navigasi</h2>
-        <p>Tautan di bawah ini akan mendapatkan penanda kontras kuning ketika opsi <em>Sorot Tautan</em> diaktifkan:</p>
+        <h2>Uji Coba Tautan</h2>
+        <p>Aktifkan <em>Sorot Tautan</em> untuk menandai tautan ini dengan garis kuning:</p>
         <div class="links-list">
           <a href="https://sinjaikab.go.id" target="_blank" rel="noopener noreferrer">Portal Resmi Sinjai (sinjaikab.go.id)</a>
           <a href="#layanan">Layanan Aspirasi Pengaduan</a>
@@ -179,14 +179,14 @@
 
       <section class="card">
         <h2>Uji Coba Animasi CSS</h2>
-        <p>Kotak animasi di bawah ini berputar dan berdenyut. Saat tombol <strong>Hentikan Animasi</strong> aktif, gerakan ini akan langsung berhenti seketika.</p>
+        <p>Kotak ini berputar dan berdenyut. Aktifkan <strong>Hentikan Animasi</strong> untuk menghentikannya.</p>
         <div class="animation-box"></div>
       </section>
 
       <section class="card">
-        <h2>Cara Pemasangan di Website Anda</h2>
-        <p>Widget ini dirancang sangat praktis, cukup sertakan satu baris tag <code>&lt;script&gt;</code> di akhir berkas HTML atau layout master Anda:</p>
-        <pre><code>&lt;!-- Pasang di website manapun (HTML, PHP/CMS, Nuxt, Laravel, dsb) --&gt;
+        <h2>Cara Pasang</h2>
+        <p>Tambahkan tag <code>&lt;script&gt;</code> berikut sebelum tag penutup <code>&lt;/body&gt;</code>:</p>
+        <pre><code>&lt;!-- HTML, PHP, Nuxt, Laravel, atau CMS --&gt;
 &lt;script 
   src="/path/to/widget.min.js" 
   data-position="bottom-left" 
