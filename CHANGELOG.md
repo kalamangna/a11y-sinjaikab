@@ -7,6 +7,9 @@ dan proyek ini mematuhi [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+### Diubah
+- **Scroll Latar untuk Pratinjau (`src/widget-component.js`, `src/ui-styles.css`, `dist/widget.min.js`)**: Menghapus `lockScroll()`, `unlockScroll()`, `disconnectedCallback()`, dan flag `_scrollLocked`, serta menghapus `touch-action: none` dan `overscroll-behavior: none` pada `.a11y-backdrop` agar halaman belakang dapat digulir untuk pratinjau langsung saat modal terbuka. `overscroll-behavior: contain` tetap dipertahankan pada `.a11y-body`.
+
 ### Diperbaiki
 - **Kunci Scroll Latar Saat Modal Terbuka (`src/widget-component.js`, `src/ui-styles.css`, `dist/widget.min.js`)**: Menambahkan `lockScroll()` dan `unlockScroll()` (`overflow: hidden` pada `html` dan `body` dengan kompensasi `paddingRight` selebar scrollbar), memanggil pemulihan saat `closeModal()` dan `disconnectedCallback()`, menjaga state awal saat ganti bahasa melalui flag `_scrollLocked`, serta menambahkan `touch-action: none` dan `overscroll-behavior: none` pada `.a11y-backdrop` dan `overscroll-behavior: contain` pada `.a11y-body`.
 - **Kilat Biru Mobile dan Pembacaan `data-color` (`src/ui-styles.css`, `src/main.js`, `dist/widget.min.js`)**: Menambahkan `-webkit-tap-highlight-color: transparent` agar browser mobile tidak memunculkan bayangan biru bawaan saat tombol disentuh, menangkap `document.currentScript` di top-level IIFE sebelum `DOMContentLoaded`, dan memprioritaskan selector `script[src*="a11y-sinjaikab"]` agar `data-color` situs induk tidak jatuh ke default biru `#0056b3`.

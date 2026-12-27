@@ -46,14 +46,6 @@ export class AccessibilityWidgetElement extends HTMLElement {
     this.position = 'bottom-left';
     this.primaryColor = '#0056b3';
     this.logoUrl = 'https://sinjaikab.go.id/sinjai.webp';
-    this._scrollLocked = false;
-    this._prevHtmlOverflow = '';
-    this._prevBodyOverflow = '';
-    this._prevBodyPaddingRight = '';
-  }
-
-  disconnectedCallback() {
-    this.unlockScroll();
   }
 
   init(stateManager, domEffects, options = {}) {
@@ -370,34 +362,8 @@ export class AccessibilityWidgetElement extends HTMLElement {
     }
   }
 
-  lockScroll() {
-    if (this._scrollLocked) return;
-    const html = document.documentElement;
-    const body = document.body;
-    const scrollbarWidth = Math.max(0, window.innerWidth - html.clientWidth);
-    this._prevHtmlOverflow = html.style.overflow;
-    this._prevBodyOverflow = body.style.overflow;
-    this._prevBodyPaddingRight = body.style.paddingRight;
-    html.style.overflow = 'hidden';
-    body.style.overflow = 'hidden';
-    if (scrollbarWidth > 0) {
-      const currentPadding = parseFloat(window.getComputedStyle(body).paddingRight) || 0;
-      body.style.paddingRight = `${currentPadding + scrollbarWidth}px`;
-    }
-    this._scrollLocked = true;
-  }
-
-  unlockScroll() {
-    if (!this._scrollLocked) return;
-    document.documentElement.style.overflow = this._prevHtmlOverflow || '';
-    document.body.style.overflow = this._prevBodyOverflow || '';
-    document.body.style.paddingRight = this._prevBodyPaddingRight || '';
-    this._scrollLocked = false;
-  }
-
   openModal(trackEvent = true, focusTargetId = 'btn-text-size') {
     this.isOpen = true;
-    this.lockScroll();
     if (trackEvent) {
       this.telemetry?.trackModalOpen();
     }
@@ -417,7 +383,6 @@ export class AccessibilityWidgetElement extends HTMLElement {
 
   closeModal() {
     this.isOpen = false;
-    this.unlockScroll();
     const shadow = this.shadowRoot;
     const modal = shadow.getElementById('modal');
     modal.classList.remove('open');
